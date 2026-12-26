@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Menu BBQ Zone</title>
+<meta name="claude:search" content="Page-flip menu for the BBQ Zone restaurant. Guests swipe or tap to turn 12 bilingual Vietnamese and English pages and zoom in to read prices and allergen icons. Dark charcoal ground with gold accents. Also called a flipbook, digital menu, QR menu, menu lật.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BBQ Zone menu – Thực đơn BBQ Zone, Bà Nà Hills">
+<meta name="theme-color" content="#1b1e27">
+<meta property="og:title" content="Menu BBQ Zone">
+<meta property="og:image" content="https://menu-bbqzone.github.io/og.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="image" href="trang/01.webp">
+<style>
+@font-face{font-family:BC;font-weight:600;font-display:swap;src:url(font/latin.woff2) format("woff2")}
+@font-face{font-family:BC;font-weight:600;font-display:swap;src:url(font/vietnamese.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+:root{--bg:#1b1e27;--panel:#2a2e3a;--gold:#e3b95e;--ink:#f6efdf;--dim:#b9b3a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 38%,#353a49,#1b1e27 70%);color:var(--ink);font:600 17px/1.15 BC,"Arial Narrow",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
+canvas.z{cursor:move}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage{position:relative;flex:1 1 0;min-height:120px;margin:14px 10px 10px}
+#hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;font-size:16px;padding:8px 14px;border-radius:12px;background:rgba(20,22,29,.82);transition:opacity .5s}
+#bar{display:flex;justify-content:center;align-items:center;gap:12px;padding:4px 12px 12px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid #6b5a34;border-radius:12px;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#bar button{width:52px;height:48px;display:grid;place-items:center}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#num{min-width:78px;text-align:center;font-size:21px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+@media(orientation:portrait) and (max-width:700px){
+#stage{flex:0 0 auto;height:calc((100vw - 12px)*1.15);margin:10px 6px 8px}
+#ui{justify-content:center}}
+@media(orientation:landscape) and (max-height:520px){
+#stage{margin:6px 76px 6px 76px}
+#bar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:0;bottom:0;flex-direction:column;padding:0}#num{min-width:0;font-size:17px}}
+.z #hint{visibility:hidden}
+.z #num{background:var(--panel);border-radius:12px;padding:12px 8px;text-shadow:none}
+@media(orientation:portrait){.z #bar{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom))}}
+noscript img{width:100%;display:block}
+</style>
+</head>
+<body>
+<canvas id="cv" tabindex="0" role="img" aria-label="Menu BBQ Zone"></canvas>
+<div id="ui">
+<div id="stage"><div id="hint">Vuốt để lật trang, chạm hai lần để phóng to<br>Swipe to turn, double-tap to zoom</div></div>
+<div id="bar">
+<button id="prev" aria-label="Trang trước / Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="num" aria-live="polite"></div>
+<button id="next" aria-label="Trang sau / Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="zoom" aria-label="Phóng to, thu nhỏ / Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/><path id="plus" d="M10.5 7.5v6"/></svg></button>
+</div>
+</div>
+<noscript><style>html,body{overflow:auto}#ui,canvas{display:none}</style>
+<img src="trang/01.webp" alt="Bìa"><img src="trang/02.webp" alt="Khai vị"><img src="trang/03.webp" alt="Salad"><img src="trang/04.webp" alt="Pizza"><img src="trang/05.webp" alt="Mì Ý"><img src="trang/06.webp" alt="Burger"><img src="trang/07.webp" alt="Xúc xích"><img src="trang/08.webp" alt="Nướng và quay"><img src="trang/09.webp" alt="Nướng kiểu Nga"><img src="trang/10.webp" alt="Bít tết"><img src="trang/11.webp" alt="Bia và rượu"><img src="trang/12.webp" alt="Nước và cà phê"></noscript>
+<script>
+{
+// Tên từng trang, theo đúng thứ tự ảnh trang/01.webp, 02.webp...
+// Mỗi trang có 2 ảnh: NN.webp (nhẹ) và NN-hd.webp (nét, chỉ tải khi phóng to).
+const PAGES=[["Cover","Bìa"],["Starters","Khai vị"],["Salad","Salad"],["Pizza","Pizza"],["Pasta","Mì Ý"],["Burger","Bánh mì, burger"],
+["Sausage","Xúc xích"],["Roasted & grill","Nướng và quay"],["Shashlik","Nướng kiểu Nga"],["Steak & grill","Bít tết, nướng"],["Beer & wine","Bia và rượu"],["Drinks","Nước và cà phê"]];
+const N=PAGES.length,$=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TILE=2088/2400;                               // rộng / cao của một trang
+let W=0,H=0,dpr=1,S=0,Q=0,cx=0,cy=0,single=true,pos=0;   // S: chiều cao trang, Q: chiều rộng, (cx,cy): gáy sách và mép trên
+let turn=null,z=1,tx=0,ty=0,frame=0;
+
+/* ---------- ảnh ---------- */
+const lo=[],hd=[],name=i=>'trang/'+String(i+1).padStart(2,'0');
+const load=(list,i,src,tries=3)=>{
+  if(list[i])return list[i].wait;
+  const m=new Image(),o=list[i]={img:m,ok:false};
+  o.wait=new Promise(done=>{
+    m.onload=()=>(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>{o.ok=true;draw();done()});
+    m.onerror=()=>{if(--tries>0)setTimeout(()=>m.src=src+'?r='+tries,1200);else{list[i]=null;done()}};
+    m.src=src});
+  return o.wait};
+const small=i=>load(lo,i,name(i)+'.webp'),sharp=i=>load(hd,i,name(i)+'-hd.webp');
+const pic=i=>z>1&&hd[i]&&hd[i].ok?hd[i].img:lo[i]&&lo[i].ok?lo[i].img:null;
+
+/* ---------- vị trí ---------- */
+const last=()=>single?N-1:Math.floor(N/2);
+const shown=()=>single?[pos]:[pos*2-1,pos*2].filter(i=>i>=0&&i<N);
+const place=i=>single?i:Math.ceil(i/2);
+function layout(){
+  const first=shown()[0],r=$('stage').getBoundingClientRect(),was=single;
+  W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,3);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  single=r.width<r.height*1.3;
+  if(was!==single)pos=place(first);
+  S=Math.floor(Math.min(r.height,r.width/(single?1:2)/TILE));Q=S*TILE;
+  cx=single?r.left+(r.width-Q)/2:r.left+r.width/2;
+  cy=r.top+(r.height-S)/2;
+  turn=null;z=1;tx=ty=0;ui();draw()}
+function ui(){
+  const s=shown(),t=s.map(i=>i+1).join('–');
+  $('num').textContent=t+' / '+N;
+  $('prev').disabled=pos<=0;$('next').disabled=pos>=last();
+  $('plus').style.display=z>1?'none':'';
+  document.body.classList.toggle('z',z>1);cv.classList.toggle('z',z>1);
+  cv.setAttribute('aria-label','Menu BBQ Zone: '+s.map(i=>PAGES[i].join(' / ')).join(', '));}
+
+/* ---------- vẽ ---------- */
+const draw=()=>{if(!frame)frame=requestAnimationFrame(paint)};
+function blank(x,y,w,h){g.fillStyle='#efe7d6';g.fillRect(x,y,w,h)}
+function flat(i,x,left){
+  if(i<0||i>=N)return;
+  const rest=Math.min(5,left?i:N-1-i);                    // mép các tờ còn lại
+  for(let k=rest;k>0;k--){g.fillStyle=k%2?'#d9cdb4':'#b9ab8e';g.fillRect(left?x-k*1.3:x+k*1.3,cy+k*.7,Q,S)}
+  const m=pic(i);
+  if(m)g.drawImage(m,x,cy,Q,S);else{blank(x,cy,Q,S);g.fillStyle='#8a7c62';g.font='600 18px BC,Arial';g.textAlign='center';g.fillText('Đang tải… / Loading…',x+Q/2,cy+S/2)}
+  const e=left?x+Q:x,d=left?-1:1,q=g.createLinearGradient(e,0,e+d*Q*.11,0);   // bóng gáy
+  q.addColorStop(0,'rgba(20,14,8,.34)');q.addColorStop(.35,'rgba(20,14,8,.1)');q.addColorStop(1,'rgba(20,14,8,0)');
+  g.fillStyle=q;g.fillRect(left?x+Q*.89:x,cy,Q*.11,S)}
+function shadow(x,w){g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30*dpr;g.shadowOffsetY=12*dpr;g.fillStyle='#262a36';g.fillRect(x+2,cy+2,w-4,S-4);g.restore()}
+// Tờ đang lật: cắt thành dải dọc, mỗi dải nghiêng một góc khác nhau để giấy cong
+function sheet(x0,p,dir,front,back){
+  const n=44,lift=Math.sin(Math.PI*p),bend=1.5*lift*dir,a=pic(front),b=back<0?null:pic(back);
+  let x=0,h=0;
+  for(let i=0;i<n;i++){
+    const u=(i+.5)/n,t=Math.min(Math.PI,Math.max(0,Math.PI*p+bend*(u-.45))),c=Math.cos(t);
+    const nx=x+c/n,nh=h+Math.sin(t)/n,k0=1/(1-h*.14),k1=1/(1-nh*.14);
+    const A=x0+x*Q*k0,B=x0+nx*Q*k1,l=Math.min(A,B),w=Math.abs(B-A)+.6,hh=S*(k0+k1)/2,y=cy-(hh-S)*.5;
+    const face=c>=0,m=face?a:b;
+    if(w>.65){
+      if(m){const sw=m.width/n;g.drawImage(m,face?i*sw:m.width-(i+1)*sw,0,sw,m.height,l,y,w,hh)}else blank(l,y,w,hh);
+      const dark=(1-Math.abs(c))*(face?.42:.3);
+      if(dark>.01){g.fillStyle='rgba(18,12,8,'+dark.toFixed(3)+')';g.fillRect(l,y,w,hh)}
+      const shine=Math.max(0,1-Math.abs(t-(face?.6:2.5))*2.8)*.16*lift;
+      if(shine>.01){g.fillStyle='rgba(255,248,228,'+shine.toFixed(3)+')';g.fillRect(l,y,w,hh)}}
+    x=nx;h=nh}}
+function paint(now){
+  frame=0;
+  if(turn&&turn.run){
+    turn.t0??=now;const k=Math.min(1,(now-turn.t0)/turn.ms),e=k<.5?2*k*k:1-(2-2*k)**2/2;
+    turn.p=turn.peek?.08*Math.sin(Math.PI*k):turn.a+(turn.to-turn.a)*e;
+    if(k>=1){if(!turn.peek)pos=turn.i+turn.to;turn=null;ui();warm()}}
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  g.setTransform(dpr*z,0,0,dpr*z,dpr*tx,dpr*ty);g.imageSmoothingQuality='high';
+  const T=turn,p=T?T.p:0;
+  if(single){
+    const x=cx;shadow(x,Q);
+    if(T){flat(T.i+1,x,false);g.fillStyle='rgba(15,10,6,'+(.4*(1-p)).toFixed(3)+')';g.fillRect(x,cy,Q,S);sheet(x,p,T.dir,T.i,-1)}
+    else flat(pos,x,false)
+  }else{
+    // bìa và trang cuối nằm giữa màn hình, khi mở thì sách trượt về giữa
+    const mid=s=>s<=0?-Q/2:s*2>=N?Q/2:0,s=p*p*(3-2*p),x=cx+(T?mid(T.i)*(1-s)+mid(T.i+1)*s:mid(pos));
+    const i=T?T.i:pos,L=i*2-1,R=T?i*2+2:i*2;
+    if(L>=0)shadow(x-Q,Q);if(R<N||(T&&p<.5))shadow(x,Q);
+    if(L>=0)flat(L,x-Q,true);if(R<N)flat(R,x,false);
+    if(T){
+      const d=Math.sin(Math.PI*p)*.32;g.fillStyle='rgba(15,10,6,'+d.toFixed(3)+')';
+      if(R<N&&p<.5)g.fillRect(x,cy,Q*(1-p),S);if(L>=0&&p>=.5)g.fillRect(x-Q*p,cy,Q*p,S);
+      sheet(x,p,T.dir,i*2,i*2+1<N?i*2+1:-1)}}
+  if(turn&&turn.run)draw()}
+
+/* ---------- lật trang ---------- */
+function settle(){if(turn){if(!turn.peek&&turn.run)pos=turn.i+turn.to;turn=null}}
+function go(d){
+  settle();zoomOff();const n=pos+d;if(n<0||n>last())return ui();
+  done();if(calm){pos=n;ui();warm();return draw()}
+  turn={i:Math.min(pos,n),p:d>0?0:1,a:d>0?0:1,to:d>0?1:0,dir:d,ms:750,run:true};ui();draw()}
+const done=()=>{$('hint').style.opacity=0};
+const warm=()=>shown().forEach(i=>{small(i);[1,2,-1].forEach(d=>i+d>=0&&i+d<N&&small(i+d))});
+
+/* ---------- phóng to ---------- */
+function clamp(){
+  if(z<=1.02){z=1;tx=ty=0;return}
+  const b=single?[cx,cx+Q]:pos<=0||pos*2>=N?[cx-Q/2,cx+Q/2]:[cx-Q,cx+Q];
+  const fit=(t,a,c,v)=>(c-a)*z<=v?v/2-(a+c)/2*z:Math.max(v-c*z,Math.min(-a*z,t));
+  tx=fit(tx,b[0],b[1],W);ty=fit(ty,cy,cy+S,H)}
+function zoomTo(n,x,y){
+  n=Math.max(1,Math.min(5,n));const k=n/z;tx=x-(x-tx)*k;ty=y-(y-ty)*k;z=n;clamp();
+  if(z>1){done();shown().forEach(sharp)}ui();draw()}
+function zoomOff(){z=1;tx=ty=0;for(let i=0;i<N;i++)if(hd[i]&&hd[i].ok&&!shown().includes(i))hd[i]=null}
+const step=()=>single?Math.max(2.2,Math.min(3,H*.86/S)):2;
+
+/* ---------- chạm, vuốt, chuột ---------- */
+const pts=new Map();let drag=null,pinch=null,tap=null,timer=0;
+const two=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+cv.addEventListener('pointerdown',e=>{
+  if(e.button)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(pts.size===2){clearTimeout(timer);turn=null;drag=null;pinch=two();ui();return draw()}
+  if(pts.size>2||pinch)return;
+  if(turn){settle();ui()}
+  drag={x:e.clientX,y:e.clientY,far:0,v:0,t:e.timeStamp,px:e.clientX}});
+cv.addEventListener('pointermove',e=>{
+  const q=pts.get(e.pointerId);if(!q)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;
+  if(pinch){if(pts.size===2){const n=two();tx+=n.x-pinch.x;ty+=n.y-pinch.y;zoomTo(z*n.d/pinch.d,n.x,n.y);pinch=n}return}
+  if(!drag)return;
+  const mx=e.clientX-drag.x;drag.far=Math.max(drag.far,Math.hypot(mx,e.clientY-drag.y));
+  drag.v=(e.clientX-drag.px)/Math.max(4,e.timeStamp-drag.t);drag.px=e.clientX;drag.t=e.timeStamp;
+  if(z>1){tx+=dx;ty+=dy;clamp();return draw()}
+  if(calm||drag.far<8)return;
+  if(!turn){if(mx<0&&pos<last())turn={i:pos,p:0,dir:1};else if(mx>0&&pos>0)turn={i:pos-1,p:1,dir:-1};else return;done()}
+  const k=mx/(Q*(single?1:1.7));turn.p=Math.max(0,Math.min(1,turn.dir>0?-k:1-k));draw()});
+function up(e){
+  if(!pts.delete(e.pointerId))return;
+  if(pinch){if(!pts.size)pinch=null;return}
+  const d=drag;drag=null;if(!d)return;
+  if(turn&&!turn.run){
+    const f=turn.dir>0?turn.p:1-turn.p,fling=d.v*turn.dir<-.3,back=d.v*turn.dir>.3,ok=e.type==='pointerup'&&!back&&(fling||f>.3);
+    turn.a=turn.p;turn.to=ok===(turn.dir>0)?1:0;turn.ms=200+400*Math.abs(turn.to-turn.a);turn.run=true;return draw()}
+  if(e.type!=='pointerup')return;
+  if(calm&&z===1&&d.far>40)return go(e.clientX<d.x?1:-1);
+  if(d.far>=8)return;
+  if(tap&&e.timeStamp-tap.t<320&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<40){clearTimeout(timer);tap=null;return zoomTo(z>1?1:step(),e.clientX,e.clientY)}
+  tap={t:e.timeStamp,x:e.clientX,y:e.clientY};
+  if(z>1||e.clientY<cy||e.clientY>cy+S)return;
+  const x=e.clientX,edge=single?cx+Q*.3:pos<=0?0:pos>=last()?W:cx;      // chạm nửa trái: về trước, nửa phải: tới
+  clearTimeout(timer);timer=setTimeout(()=>{if(z===1&&!pts.size)go(x>edge?1:-1)},330)}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();if(turn)return;zoomTo(z*Math.exp(-e.deltaY*.002),e.clientX,e.clientY)},{passive:false});
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault());
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('zoom').onclick=()=>{settle();zoomTo(z>1?1:step(),W/2,cy+S*.35)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);else if(e.key==='Escape'){zoomOff();ui();draw()}});
+let rs=0;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(layout,60)});
+layout();
+// Bìa trước, rồi tải dần các trang còn lại
+small(0).then(async()=>{
+  if(!calm)setTimeout(()=>{if(!turn&&pos===0&&z===1&&!pts.size){turn={i:0,p:0,dir:1,ms:1000,peek:true,run:true};draw()}},700);
+  for(let i=1;i<N;i+=2)await Promise.all([small(i),i+1<N?small(i+1):0])});
+document.fonts&&document.fonts.ready.then(draw);
+window.__book={state:()=>({pos,z,single,S,cx,cy,tx,ty,turn:!!turn}),hold:(i,p,dir)=>{turn={i,p,dir};draw()},lo,hd};
+}
+</script>
+</body>
+</html>
